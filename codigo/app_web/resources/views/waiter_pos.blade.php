@@ -73,11 +73,11 @@
                             <strong style="font-size:1.2rem;">{{ number_format($ord->total_amount, 2, ',', '.') }} €</strong>
                             @if($ord->status === 'pending')
                                 <div style="display:flex;gap:0.4rem;">
-                                    <button type="button" class="btn btn-success" data-toast="Pedido #{{ $ord->id }} aceptado y enviado a Cocina KDS (vista previa)">✓ ACEPTAR</button>
-                                    <button type="button" class="btn btn-danger" data-toast="Pedido #{{ $ord->id }} rechazado (vista previa)">✕</button>
+                                    <button type="button" class="btn btn-success">✓ ACEPTAR</button>
+                                    <button type="button" class="btn btn-danger">✕</button>
                                 </div>
                             @elseif($ord->delivery_type !== 'delivery')
-                                <button type="button" class="btn btn-primary" data-toast="Cobro de Mesa registrado: {{ number_format($ord->total_amount, 2, ',', '.') }} € (vista previa)">COBRAR MESA</button>
+                                <button type="button" class="btn btn-primary">COBRAR MESA</button>
                             @else
                                 <span class="badge badge-green">LISTO REPARTO</span>
                             @endif
@@ -113,14 +113,19 @@
                 @endforeach
             </div>
 
-            {{-- Resumen dinamico del ticket --}}
+            {{-- Resumen del ticket --}}
             <div style="background:#f8fafc;border:2px solid #dce2ec;border-radius:10px;padding:0.75rem;margin-bottom:0.7rem;">
-                <div id="pos-ticket-items">
-                    <div style="color:#5c6678;font-size:0.86rem;font-weight:600;">Toca cualquier plato arriba para añadirlo a la comanda.</div>
+                <div class="ticket-row">
+                    <span><strong>1x</strong> Pizza Margherita Classica</span>
+                    <strong>10,50 €</strong>
+                </div>
+                <div class="ticket-row">
+                    <span><strong>2x</strong> Refresco Cola Zero 33cl</span>
+                    <strong>4,80 €</strong>
                 </div>
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.55rem;padding-top:0.45rem;border-top:2px solid #dce2ec;">
                     <strong>Total comanda</strong>
-                    <strong id="pos-ticket-total" style="color:#f05a1a;font-size:1.18rem;">0,00 €</strong>
+                    <strong style="color:#f05a1a;font-size:1.18rem;">15,30 €</strong>
                 </div>
             </div>
 

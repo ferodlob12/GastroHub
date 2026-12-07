@@ -130,14 +130,14 @@
             <h3 style="font-size:1.15rem;font-weight:900;">Pago Seguro con Tarjeta (Stripe Test)</h3>
             <button type="button" class="btn btn-outline" style="padding:0.25rem 0.6rem;" data-close-modal>✕</button>
         </div>
-        <form data-demo-form="Pago simulado con Stripe confirmado (integración real en Revisión 2)">
-            <div class="field"><label>Titular de la tarjeta</label><input type="text" value="{{ $user['full_name'] }}" required></div>
-            <div class="field"><label>Número de tarjeta (Test Stripe)</label><input type="text" value="4242 4242 4242 4242" required></div>
+        <form onsubmit="return false;">
+            <div class="field"><label>Titular de la tarjeta</label><input type="text" value="{{ $user['full_name'] }}"></div>
+            <div class="field"><label>Número de tarjeta (Test Stripe)</label><input type="text" value="4242 4242 4242 4242"></div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;">
-                <div class="field"><label>Caducidad</label><input type="text" value="12/28" required></div>
-                <div class="field"><label>CVC</label><input type="text" value="123" required></div>
+                <div class="field"><label>Caducidad</label><input type="text" value="12/28"></div>
+                <div class="field"><label>CVC</label><input type="text" value="123"></div>
             </div>
-            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Confirmar Pago</button>
+            <button type="button" class="btn btn-primary btn-lg" style="width:100%;">Confirmar Pago</button>
         </form>
     </div>
 </div>
@@ -149,9 +149,9 @@
             <h3 style="font-size:1.15rem;font-weight:900;">Canjear Tarjeta Regalo</h3>
             <button type="button" class="btn btn-outline" style="padding:0.25rem 0.6rem;" data-close-modal>✕</button>
         </div>
-        <form data-demo-form="Saldo de Tarjeta Regalo aplicado al pedido (vista previa)">
-            <div class="field"><label>Código de tarjeta regalo</label><input type="text" placeholder="Ej. GH-REGALO-50" required></div>
-            <button type="submit" class="btn btn-success btn-lg" style="width:100%;">Aplicar Saldo</button>
+        <form onsubmit="return false;">
+            <div class="field"><label>Código de tarjeta regalo</label><input type="text" placeholder="Ej. GH-REGALO-50"></div>
+            <button type="button" class="btn btn-success btn-lg" style="width:100%;">Aplicar Saldo</button>
         </form>
     </div>
 </div>
@@ -163,7 +163,7 @@
             <h3 style="font-size:1.15rem;font-weight:900;">Valorar mi pedido #1041</h3>
             <button type="button" class="btn btn-outline" style="padding:0.25rem 0.6rem;" data-close-modal>✕</button>
         </div>
-        <form data-demo-form="¡Gracias! Valoración registrada (guardado en tabla review en Revisión 2)">
+        <form onsubmit="return false;">
             <div class="field">
                 <label>Puntuación</label>
                 <div id="review-stars" style="display:flex;gap:0.25rem;">
@@ -173,7 +173,7 @@
                 </div>
             </div>
             <div class="field"><label>Comentario</label><input type="text" placeholder="¿Qué tal la comida y la rapidez?"></div>
-            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Enviar Valoración</button>
+            <button type="button" class="btn btn-primary btn-lg" style="width:100%;">Enviar Valoración</button>
         </form>
     </div>
 </div>

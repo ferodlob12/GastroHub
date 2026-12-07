@@ -93,8 +93,8 @@
                         {{ $stop->order->customer->full_name }} · <strong>{{ number_format($stop->order->total_amount, 2, ',', '.') }} €</strong>
                     </div>
                     <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:0.45rem;">
-                        <button type="button" class="btn btn-outline" data-toast="Abriendo navegación GPS hacia {{ $stop->order->delivery_address }}">🗺 Navegar</button>
-                        <button type="button" class="btn btn-success" data-driver-deliver="Pedido #{{ $stop->order_id }}">✓ ENTREGADO</button>
+                        <button type="button" class="btn btn-outline">🗺 Navegar</button>
+                        <button type="button" class="btn btn-success">✓ ENTREGADO</button>
                     </div>
                 </div>
             @endforeach
@@ -109,14 +109,14 @@
             <h3 style="font-size:1.15rem;font-weight:900;">Pedidos Listos para Reparto (máx. 6)</h3>
             <button type="button" class="btn btn-outline" style="padding:0.25rem 0.6rem;" data-close-modal>✕</button>
         </div>
-        <form data-demo-form="Ruta recalculada con OpenRouteService (vista previa)">
+        <form onsubmit="return false;">
             @foreach($stops as $stop)
                 <label style="display:flex;justify-content:space-between;align-items:center;padding:0.65rem;border:1.5px solid #dce2ec;border-radius:10px;margin-bottom:0.5rem;cursor:pointer;">
                     <span><input type="checkbox" checked style="margin-right:0.5rem;"> <strong>#{{ $stop->order_id }}</strong> · {{ $stop->order->delivery_address }}</span>
                     <span class="badge badge-green">Listo</span>
                 </label>
             @endforeach
-            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;margin-top:0.5rem;">Optimizar Ruta</button>
+            <button type="button" class="btn btn-primary btn-lg" style="width:100%;margin-top:0.5rem;">Optimizar Ruta</button>
         </form>
     </div>
 </div>

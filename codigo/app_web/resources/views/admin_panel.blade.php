@@ -83,8 +83,8 @@
                         </span>
                     </td>
                     <td style="padding:0.6rem;text-align:right;">
-                        <button type="button" class="btn btn-outline" style="padding:0.35rem 0.7rem;font-size:0.8rem;" data-toast="Edición de empleado (prevista en Revisión 2)">Editar</button>
-                        <button type="button" class="btn {{ $emp->is_active ? 'btn-danger' : 'btn-success' }}" style="padding:0.35rem 0.7rem;font-size:0.8rem;" data-toast="Cambio de estado activo/baja (previsto en Revisión 2)">
+                        <button type="button" class="btn btn-outline" style="padding:0.35rem 0.7rem;font-size:0.8rem;">Editar</button>
+                        <button type="button" class="btn {{ $emp->is_active ? 'btn-danger' : 'btn-success' }}" style="padding:0.35rem 0.7rem;font-size:0.8rem;">
                             {{ $emp->is_active ? 'Dar baja' : 'Reactivar' }}
                         </button>
                     </td>
@@ -109,8 +109,8 @@
                         <span class="badge badge-green">QR: {{ $tbl->qr_token }}</span>
                     </div>
                     <div style="display:flex;flex-direction:column;gap:0.4rem;">
-                        <button type="button" class="btn btn-primary" style="padding:0.4rem 0.75rem;font-size:0.8rem;" data-toast="Descarga de cartel QR en PDF/SVG para Mesa {{ $tbl->table_number }} (Revisión 2)">Descargar QR</button>
-                        <button type="button" class="btn btn-outline" style="padding:0.35rem 0.75rem;font-size:0.8rem;" data-toast="Edición de Mesa {{ $tbl->table_number }} (Revisión 2)">Editar</button>
+                        <button type="button" class="btn btn-primary" style="padding:0.4rem 0.75rem;font-size:0.8rem;">Descargar QR</button>
+                        <button type="button" class="btn btn-outline" style="padding:0.35rem 0.75rem;font-size:0.8rem;">Editar</button>
                     </div>
                 </div>
             @endforeach
@@ -142,8 +142,8 @@
                             <td style="padding:0.6rem;"><span class="badge badge-blue">{{ $cat->station->name }}</span></td>
                             <td style="padding:0.6rem;font-weight:800;color:#f05a1a;">{{ number_format($prod->price, 2, ',', '.') }} €</td>
                             <td style="padding:0.6rem;text-align:right;">
-                                <button type="button" class="btn btn-outline" style="padding:0.35rem 0.7rem;font-size:0.8rem;" data-toast="Editar receta/ingredientes BEDCA de {{ $prod->name }} (Revisión 2)">Ingredientes</button>
-                                <button type="button" class="btn btn-outline" style="padding:0.35rem 0.7rem;font-size:0.8rem;" data-toast="Editar producto {{ $prod->name }} (Revisión 2)">Editar</button>
+                                <button type="button" class="btn btn-outline" style="padding:0.35rem 0.7rem;font-size:0.8rem;">Ingredientes</button>
+                                <button type="button" class="btn btn-outline" style="padding:0.35rem 0.7rem;font-size:0.8rem;">Editar</button>
                             </td>
                         </tr>
                     @endforeach
@@ -181,9 +181,9 @@
             <h3 style="font-size:1.15rem;font-weight:900;">Nuevo Empleado</h3>
             <button type="button" class="btn btn-outline" style="padding:0.25rem 0.6rem;" data-close-modal>✕</button>
         </div>
-        <form data-demo-form="Empleado preparado (el alta en MySQL se conectará en Revisión 2)">
-            <div class="field"><label>Nombre completo</label><input type="text" placeholder="Ej. Laura Gómez" required></div>
-            <div class="field"><label>Correo electrónico</label><input type="email" placeholder="laura@laplaza.gastrohub.test" required></div>
+        <form onsubmit="return false;">
+            <div class="field"><label>Nombre completo</label><input type="text" placeholder="Ej. Laura Gómez"></div>
+            <div class="field"><label>Correo electrónico</label><input type="email" placeholder="laura@laplaza.gastrohub.test"></div>
             <div class="field">
                 <label>Rol en el establecimiento</label>
                 <select>
@@ -203,7 +203,7 @@
                 </select>
             </div>
             <div class="field"><label>Contraseña inicial</label><input type="password" placeholder="Mínimo 6 caracteres (BCrypt)"></div>
-            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Guardar Empleado</button>
+            <button type="button" class="btn btn-primary btn-lg" style="width:100%;">Guardar Empleado</button>
         </form>
     </div>
 </div>
@@ -215,10 +215,10 @@
             <h3 style="font-size:1.15rem;font-weight:900;">Nueva Mesa con Código QR</h3>
             <button type="button" class="btn btn-outline" style="padding:0.25rem 0.6rem;" data-close-modal>✕</button>
         </div>
-        <form data-demo-form="Mesa preparada con QR automático (guardado en BD en Revisión 2)">
-            <div class="field"><label>Número de mesa</label><input type="number" value="{{ $tables->count() + 1 }}" min="1" required></div>
-            <div class="field"><label>Capacidad (personas)</label><input type="number" value="4" min="1" max="20" required></div>
-            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Crear Mesa y Generar QR</button>
+        <form onsubmit="return false;">
+            <div class="field"><label>Número de mesa</label><input type="number" value="{{ $tables->count() + 1 }}" min="1"></div>
+            <div class="field"><label>Capacidad (personas)</label><input type="number" value="4" min="1" max="20"></div>
+            <button type="button" class="btn btn-primary btn-lg" style="width:100%;">Crear Mesa y Generar QR</button>
         </form>
     </div>
 </div>
@@ -230,8 +230,8 @@
             <h3 style="font-size:1.15rem;font-weight:900;">Nuevo Producto de Carta</h3>
             <button type="button" class="btn btn-outline" style="padding:0.25rem 0.6rem;" data-close-modal>✕</button>
         </div>
-        <form data-demo-form="Producto preparado con cálculo BEDCA (guardado en BD en Revisión 2)">
-            <div class="field"><label>Nombre del plato</label><input type="text" placeholder="Ej. Pizza Cuatro Quesos" required></div>
+        <form onsubmit="return false;">
+            <div class="field"><label>Nombre del plato</label><input type="text" placeholder="Ej. Pizza Cuatro Quesos"></div>
             <div class="field">
                 <label>Categoría (asigna la estación KDS)</label>
                 <select>
@@ -240,9 +240,9 @@
                     @endforeach
                 </select>
             </div>
-            <div class="field"><label>Precio (€)</label><input type="number" step="0.10" value="11.50" required></div>
+            <div class="field"><label>Precio (€)</label><input type="number" step="0.10" value="11.50"></div>
             <div class="field"><label>Descripción</label><input type="text" placeholder="Ingredientes y notas visibles en la carta QR"></div>
-            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Guardar Producto</button>
+            <button type="button" class="btn btn-primary btn-lg" style="width:100%;">Guardar Producto</button>
         </form>
     </div>
 </div>
@@ -254,11 +254,11 @@
             <h3 style="font-size:1.15rem;font-weight:900;">Nueva Promoción / Cupón</h3>
             <button type="button" class="btn btn-outline" style="padding:0.25rem 0.6rem;" data-close-modal>✕</button>
         </div>
-        <form data-demo-form="Cupón promocional preparado (guardado en BD en Revisión 2)">
-            <div class="field"><label>Código del cupón</label><input type="text" placeholder="Ej. VERANO15" required></div>
-            <div class="field"><label>Descuento (%)</label><input type="number" value="15" min="1" max="90" required></div>
-            <div class="field"><label>Pedido mínimo (€)</label><input type="number" step="0.50" value="15.00" required></div>
-            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Crear Promoción</button>
+        <form onsubmit="return false;">
+            <div class="field"><label>Código del cupón</label><input type="text" placeholder="Ej. VERANO15"></div>
+            <div class="field"><label>Descuento (%)</label><input type="number" value="15" min="1" max="90"></div>
+            <div class="field"><label>Pedido mínimo (€)</label><input type="number" step="0.50" value="15.00"></div>
+            <button type="button" class="btn btn-primary btn-lg" style="width:100%;">Crear Promoción</button>
         </form>
     </div>
 </div>
