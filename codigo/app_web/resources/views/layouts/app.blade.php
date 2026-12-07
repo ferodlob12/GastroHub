@@ -16,13 +16,16 @@
             <span class="gh-brand-name">Gastro<span>Hub</span></span>
             @if($u)
                 <span class="gh-tenant-pill">{{ $u['business_name'] }}</span>
+            @elseif(isset($business))
+                <span class="gh-tenant-pill">{{ $business->name }}</span>
             @endif
         </div>
 
         @if($u)
         <nav class="gh-nav">
-            @if(in_array($u['role'], ['customer', 'waiter', 'admin']))
-                <a href="{{ route('customer.menu') }}" class="{{ request()->routeIs('customer.menu') ? 'active' : '' }}">1. Carta QR</a>
+            @if(in_array($u['role'], ['customer', 'admin']))
+                <a href="{{ route('public.menu', ['slug' => $u['business_slug']]) }}" class="{{ request()->routeIs('public.menu') ? 'active' : '' }}">1. Carta QR</a>
+                <a href="{{ route('customer.order') }}" class="{{ request()->routeIs('customer.order') ? 'active' : '' }}">1b. Pedir Online</a>
             @endif
             @if(in_array($u['role'], ['waiter', 'admin']))
                 <a href="{{ route('waiter.pos') }}" class="{{ request()->routeIs('waiter.pos') ? 'active' : '' }}">2. Sala TPV</a>
@@ -46,10 +49,16 @@
                 <button type="submit" class="btn btn-ghost">Salir</button>
             </form>
         </div>
+        @else
+        <div class="gh-user-area">
+            <a href="{{ route('login') }}" class="btn btn-ghost">Iniciar sesión</a>
+        </div>
         @endif
     </header>
 
     @yield('content')
+
+    <div id="gh-toast" class="gh-toast" role="status" aria-live="polite"></div>
 
     <script src="{{ asset('js/gastrohub.js') }}"></script>
 </body>

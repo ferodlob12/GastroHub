@@ -19,7 +19,7 @@ class AuthController extends Controller
         'waiter' => 'waiter.pos',
         'cook' => 'kitchen.kds',
         'driver' => 'driver.route',
-        'customer' => 'customer.menu',
+        'customer' => 'customer.order',
     ];
 
     // Muestra la pantalla de inicio de sesion con la lista de negocios activos
@@ -99,7 +99,7 @@ class AuthController extends Controller
             ],
         ]);
 
-        return redirect()->route(self::ROLE_ROUTES[$role] ?? 'customer.menu');
+        return redirect()->route(self::ROLE_ROUTES[$role] ?? 'customer.order');
     }
 
     // Cierra la sesion activa de forma segura

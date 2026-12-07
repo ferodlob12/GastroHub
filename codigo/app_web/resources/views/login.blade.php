@@ -92,6 +92,11 @@
                     <button type="button" class="demo-btn" data-type="customer" data-email="cliente@laplaza.gastrohub.test" data-pass="Cliente2627!">Cliente</button>
                     <button type="button" class="demo-btn" data-type="employee" data-email="admin@laplaza.gastrohub.test" data-pass="Admin2627!">Admin</button>
                 </div>
+                <div style="margin-top:0.85rem;text-align:center;">
+                    <a href="{{ route('public.menu') }}" style="font-size:0.84rem;font-weight:700;color:#f05a1a;text-decoration:none;">
+                        Ver Carta Digital QR pública (sin iniciar sesión) →
+                    </a>
+                </div>
             </div>
         </div>
     </section>

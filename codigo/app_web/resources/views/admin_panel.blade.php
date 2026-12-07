@@ -96,8 +96,11 @@
 
     {{-- TAB 2: MESAS Y CODIGOS QR --}}
     <section id="tab-tables" class="card admin-panel-section">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;">
-            <h2 style="font-size:1.15rem;font-weight:900;">Mesas y Códigos QR Generados (SimpleQrCode)</h2>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;flex-wrap:wrap;gap:0.5rem;">
+            <div>
+                <h2 style="font-size:1.15rem;font-weight:900;">Mesas y Códigos QR de Carta Digital (SimpleQrCode)</h2>
+                <p style="font-size:0.84rem;color:#5c6678;margin-top:0.15rem;">Cada código QR enlaza a la carta digital pública de solo consulta (alérgenos y calorías).</p>
+            </div>
             <button type="button" class="btn btn-primary" data-open-modal="modal-table">+ Añadir Mesa</button>
         </div>
         <div class="admin-grid-3">
@@ -106,7 +109,7 @@
                     <div>
                         <strong style="font-size:1.15rem;">Mesa {{ str_pad($tbl->table_number, 2, '0', STR_PAD_LEFT) }}</strong>
                         <div style="font-size:0.85rem;color:#5c6678;margin:0.2rem 0;">Capacidad: {{ $tbl->capacity }} comensales</div>
-                        <span class="badge badge-green">QR: {{ $tbl->qr_token }}</span>
+                        <span class="badge badge-green">QR Carta: {{ $tbl->qr_token }}</span>
                     </div>
                     <div style="display:flex;flex-direction:column;gap:0.4rem;">
                         <button type="button" class="btn btn-primary" style="padding:0.4rem 0.75rem;font-size:0.8rem;">Descargar QR</button>
@@ -212,13 +215,13 @@
 <div id="modal-table" class="gh-modal-backdrop">
     <div class="gh-modal">
         <div class="gh-modal-header">
-            <h3 style="font-size:1.15rem;font-weight:900;">Nueva Mesa con Código QR</h3>
+            <h3 style="font-size:1.15rem;font-weight:900;">Nueva Mesa con Código QR (Carta Digital)</h3>
             <button type="button" class="btn btn-outline" style="padding:0.25rem 0.6rem;" data-close-modal>✕</button>
         </div>
         <form onsubmit="return false;">
             <div class="field"><label>Número de mesa</label><input type="number" value="{{ $tables->count() + 1 }}" min="1"></div>
             <div class="field"><label>Capacidad (personas)</label><input type="number" value="4" min="1" max="20"></div>
-            <button type="button" class="btn btn-primary btn-lg" style="width:100%;">Crear Mesa y Generar QR</button>
+            <button type="button" class="btn btn-primary btn-lg" style="width:100%;">Crear Mesa y Generar QR de Carta</button>
         </form>
     </div>
 </div>

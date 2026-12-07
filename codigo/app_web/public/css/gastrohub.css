@@ -304,6 +304,10 @@ body {
   margin-top: 0.7rem;
 }
 
+.stepper.stepper-5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+
 .step-box {
   text-align: center;
   padding: 0.55rem 0.3rem;
@@ -354,6 +358,13 @@ body {
   margin-top: 0.8rem;
 }
 
+.dish-grid-public {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9rem;
+  margin-top: 0.8rem;
+}
+
 .dish-card {
   border: 1.5px solid var(--gh-border);
   border-radius: 12px;
@@ -385,7 +396,46 @@ body {
 
 .pos-table-free { background: #ecfdf5; border-color: #10b981; color: #065f46; }
 .pos-table-busy { background: #fff4ed; border-color: #f05a1a; color: #9a3412; }
-.pos-table-qr   { background: #eff6ff; border-color: #2563eb; color: #1e40af; }
+
+.pos-cat-tabs {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.pos-cat-tab {
+  background: #ffffff;
+  color: var(--gh-text);
+  border: 2px solid var(--gh-border);
+  border-radius: 9px;
+  padding: 0.45rem 0.85rem;
+  font-weight: 800;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.pos-cat-tab.active {
+  background: var(--gh-orange);
+  color: #ffffff;
+  border-color: var(--gh-orange);
+}
+
+.pos-cat-panel {
+  display: none;
+}
+
+.pos-cat-panel.active {
+  display: grid;
+}
+
+.pos-existing-bill {
+  background: #fff7ed;
+  border: 2px solid #fdba74;
+  border-radius: 10px;
+  padding: 0.75rem;
+  margin-bottom: 0.85rem;
+}
 
 .pos-split {
   display: grid;
@@ -656,7 +706,7 @@ body {
 .star-btn.lit { color: #f59e0b; }
 
 @media (max-width: 960px) {
-  .pos-tables, .kds-cards, .driver-kpis, .admin-grid-3 { grid-template-columns: 1fr 1fr; }
+  .pos-tables, .kds-cards, .driver-kpis, .admin-grid-3, .dish-grid-public { grid-template-columns: 1fr 1fr; }
   .pos-split, .menu-layout, .login-wrap { grid-template-columns: 1fr; }
 }
 
