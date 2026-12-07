@@ -1,0 +1,534 @@
+/* app_web/public/css/gastrohub.css */
+:root {
+  --gh-dark: #161b22;
+  --gh-dark-2: #212832;
+  --gh-orange: #f05a1a;
+  --gh-orange-hover: #d1480e;
+  --gh-orange-soft: #fff2eb;
+  --gh-bg: #f3f5f8;
+  --gh-card: #ffffff;
+  --gh-border: #dce2ec;
+  --gh-text: #161b22;
+  --gh-muted: #5c6678;
+  --gh-green: #128a52;
+  --gh-green-soft: #e6f7ee;
+  --gh-amber: #d97706;
+  --gh-amber-soft: #fef3c7;
+  --gh-red: #dc2626;
+  --gh-red-soft: #fee2e2;
+  --gh-blue: #1d4ed8;
+  --gh-blue-soft: #dbeafe;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--gh-bg);
+  color: var(--gh-text);
+  line-height: 1.4;
+}
+
+/* Barra superior limpia y tactil */
+.gh-topbar {
+  background: var(--gh-dark);
+  color: #ffffff;
+  padding: 0.7rem 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 4px solid var(--gh-orange);
+}
+
+.gh-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.gh-brand img {
+  width: 38px;
+  height: 38px;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 2px;
+  object-fit: contain;
+}
+
+.gh-brand-name {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.gh-brand-name span {
+  color: var(--gh-orange);
+}
+
+.gh-tenant-pill {
+  background: rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.gh-nav {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.gh-nav a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.86rem;
+  padding: 0.48rem 0.9rem;
+  border-radius: 8px;
+}
+
+.gh-nav a.active,
+.gh-nav a:hover {
+  background: var(--gh-orange);
+  color: #ffffff;
+}
+
+.gh-user-area {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.84rem;
+}
+
+.gh-live-dot {
+  background: rgba(18, 138, 82, 0.25);
+  color: #6ee7b7;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+/* Botones tactiles grandes */
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 0.65rem 1.1rem;
+  font-weight: 800;
+  font-size: 0.92rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  text-decoration: none;
+}
+
+.btn-lg {
+  padding: 0.95rem 1.25rem;
+  font-size: 1.05rem;
+}
+
+.btn-primary { background: var(--gh-orange); color: #ffffff; }
+.btn-primary:hover { background: var(--gh-orange-hover); }
+.btn-success { background: var(--gh-green); color: #ffffff; }
+.btn-danger { background: var(--gh-red); color: #ffffff; }
+.btn-outline { background: #ffffff; color: var(--gh-text); border: 2px solid var(--gh-border); }
+.btn-ghost { background: rgba(255, 255, 255, 0.14); color: #ffffff; padding: 0.45rem 0.85rem; font-size: 0.8rem; }
+
+.gh-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 1.2rem 1.5rem;
+}
+
+.card {
+  background: var(--gh-card);
+  border: 1px solid var(--gh-border);
+  border-radius: 14px;
+  padding: 1.15rem;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.badge-orange { background: var(--gh-orange-soft); color: var(--gh-orange-hover); }
+.badge-green { background: var(--gh-green-soft); color: var(--gh-green); }
+.badge-amber { background: var(--gh-amber-soft); color: #b45309; }
+.badge-red { background: var(--gh-red-soft); color: var(--gh-red); }
+.badge-blue { background: var(--gh-blue-soft); color: var(--gh-blue); }
+
+/* ================= LOGIN ================= */
+.login-wrap {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.login-left {
+  background: linear-gradient(150deg, #161b22 0%, #242d3a 100%);
+  color: #ffffff;
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 5px solid var(--gh-orange);
+}
+
+.login-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border: 1px solid var(--gh-border);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+}
+
+.field {
+  margin-bottom: 0.95rem;
+}
+
+.field label {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 0.72rem 0.9rem;
+  border: 2px solid var(--gh-border);
+  border-radius: 10px;
+  font-size: 0.95rem;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--gh-orange);
+}
+
+.role-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.role-switch label {
+  text-align: center;
+  padding: 0.65rem;
+  border: 2px solid var(--gh-border);
+  border-radius: 10px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.role-switch input {
+  display: none;
+}
+
+.role-switch label.selected {
+  border-color: var(--gh-orange);
+  background: var(--gh-orange-soft);
+  color: var(--gh-orange-hover);
+}
+
+.alert-error {
+  background: var(--gh-red-soft);
+  border: 2px solid #fca5a5;
+  color: #991b1b;
+  padding: 0.75rem 0.95rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  margin-bottom: 1rem;
+}
+
+.demo-bar {
+  margin-top: 1.2rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--gh-border);
+}
+
+.demo-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.demo-btn {
+  background: #f8fafc;
+  border: 1.5px solid var(--gh-border);
+  border-radius: 8px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.demo-btn:hover {
+  border-color: var(--gh-orange);
+  color: var(--gh-orange);
+}
+
+/* ================= VISTA 1: CARTA CLIENTE ================= */
+.stepper {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.4rem;
+  margin-top: 0.7rem;
+}
+
+.step-box {
+  text-align: center;
+  padding: 0.55rem 0.3rem;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  background: #edf1f7;
+  color: var(--gh-muted);
+}
+
+.step-done { background: var(--gh-green-soft); color: var(--gh-green); }
+.step-now { background: var(--gh-orange); color: #ffffff; }
+
+.allergen-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.6rem;
+}
+
+.allergen-chip {
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--gh-border);
+  background: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.allergen-chip.excluded {
+  background: var(--gh-red);
+  color: #ffffff;
+  border-color: var(--gh-red);
+}
+
+.menu-layout {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 1.2rem;
+  align-items: start;
+}
+
+.dish-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.9rem;
+  margin-top: 0.8rem;
+}
+
+.dish-card {
+  border: 1.5px solid var(--gh-border);
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+
+/* ================= VISTA 2: CAMARERO TPV TACTIL ================= */
+.pos-tables {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.9rem;
+  margin-bottom: 1.2rem;
+}
+
+.pos-table-btn {
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  border: 3px solid;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.pos-table-free { background: #ecfdf5; border-color: #10b981; color: #065f46; }
+.pos-table-busy { background: #fff4ed; border-color: #f05a1a; color: #9a3412; }
+.pos-table-qr   { background: #eff6ff; border-color: #2563eb; color: #1e40af; }
+
+.pos-split {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 1.2rem;
+  align-items: start;
+}
+
+.pos-order-row {
+  border: 2px solid var(--gh-border);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.pos-pad-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+  margin: 0.8rem 0;
+}
+
+.pos-dish-tile {
+  background: #f8fafc;
+  border: 2px solid var(--gh-border);
+  border-radius: 12px;
+  padding: 0.85rem;
+  text-align: left;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.pos-dish-tile:hover {
+  border-color: var(--gh-orange);
+  background: var(--gh-orange-soft);
+}
+
+/* ================= VISTA 3: COCINA KDS GIGANTE ================= */
+.kds-page {
+  background: #0d1117;
+  min-height: calc(100vh - 64px);
+  padding: 1.25rem 1.5rem;
+  color: #ffffff;
+}
+
+.kds-tabs {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.kds-tab {
+  padding: 0.85rem 1.4rem;
+  border-radius: 12px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-decoration: none;
+  background: #1c2430;
+  color: #cbd5e1;
+  border: 2px solid #303b4c;
+}
+
+.kds-tab.active {
+  background: var(--gh-orange);
+  color: #ffffff;
+  border-color: var(--gh-orange);
+}
+
+.kds-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.15rem;
+}
+
+.kds-card {
+  background: #18202c;
+  border-radius: 16px;
+  padding: 1.25rem;
+  border: 2px solid #2b3749;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.kds-card-green { border-top: 9px solid #10b981; }
+.kds-card-amber { border-top: 9px solid #f59e0b; }
+.kds-card-red   { border-top: 9px solid #ef4444; }
+
+.kds-dish-title {
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.kds-note {
+  background: #fef08a;
+  color: #713f12;
+  padding: 0.55rem 0.8rem;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.kds-big-btn {
+  width: 100%;
+  padding: 1.1rem;
+  font-size: 1.15rem;
+  font-weight: 900;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-top: auto;
+}
+
+/* ================= VISTA 4: REPARTIDOR ================= */
+.driver-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.kpi-box {
+  background: #ffffff;
+  border: 1.5px solid var(--gh-border);
+  border-radius: 14px;
+  padding: 1rem 1.2rem;
+}
+
+.kpi-label {
+  font-size: 0.84rem;
+  color: var(--gh-muted);
+  font-weight: 700;
+}
+
+.kpi-val {
+  font-size: 1.65rem;
+  font-weight: 900;
+  margin-top: 0.2rem;
+}
