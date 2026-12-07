@@ -10,6 +10,15 @@
 - `database/`: Scripts SQL físicos para **MySQL 8.0** (`01_gastrohub_schema.sql` y `02_gastrohub_seed.sql`).
 - `docker/` y `docker-compose.yml`: Contenedores listos con **Apache + PHP 8.3** (`http://localhost:8080`), **MySQL 8.0** (`3306`) y **phpMyAdmin** (`http://localhost:8081`).
 
+## Arrancar con Docker (1 solo comando)
+
+```bash
+cd codigo
+docker compose up -d --build
+```
+
+El contenedor instala automáticamente las dependencias PHP (`composer install`), genera `.env` y `APP_KEY`, carga el esquema SQL y deja lista la aplicación en `http://localhost:8080/login` y phpMyAdmin en `http://localhost:8081`.
+
 ## Usuarios de prueba (Establecimiento: Pizzería & Burger La Plaza)
 
 | Rol | Correo | Contraseña | Pantalla inicial |

@@ -532,3 +532,131 @@ body {
   font-weight: 900;
   margin-top: 0.2rem;
 }
+
+/* ================= PESTANAS ADMIN, MODALES Y TOAST ================= */
+.admin-tabs {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.admin-tab-btn {
+  background: #ffffff;
+  color: var(--gh-text);
+  border: 2px solid var(--gh-border);
+  border-radius: 10px;
+  padding: 0.65rem 1.1rem;
+  font-weight: 800;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.admin-tab-btn.active {
+  background: var(--gh-dark);
+  color: #ffffff;
+  border-color: var(--gh-dark);
+}
+
+.admin-panel-section { display: none; }
+.admin-panel-section.active { display: block; }
+
+.admin-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9rem;
+}
+
+.pos-table-btn.selected {
+  box-shadow: 0 0 0 4px rgba(240, 90, 26, 0.35);
+  transform: translateY(-2px);
+}
+
+.ticket-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px dashed var(--gh-border);
+  font-size: 0.9rem;
+}
+
+.qty-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: 1.5px solid var(--gh-border);
+  background: #ffffff;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.gh-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.58);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.gh-modal-backdrop.open {
+  display: flex;
+}
+
+.gh-modal {
+  background: #ffffff;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 500px;
+  padding: 1.5rem;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.28);
+  border: 1px solid var(--gh-border);
+}
+
+.gh-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--gh-border);
+}
+
+.gh-toast {
+  position: fixed;
+  bottom: 1.4rem;
+  right: 1.4rem;
+  background: var(--gh-dark);
+  color: #ffffff;
+  padding: 0.85rem 1.25rem;
+  border-radius: 12px;
+  border-left: 5px solid var(--gh-orange);
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+  z-index: 1200;
+  display: none;
+  max-width: 420px;
+}
+
+.gh-toast.show { display: block; }
+
+.star-btn {
+  background: none;
+  border: none;
+  font-size: 1.55rem;
+  cursor: pointer;
+  color: #cbd5e1;
+}
+
+.star-btn.lit { color: #f59e0b; }
+
+@media (max-width: 960px) {
+  .pos-tables, .kds-cards, .driver-kpis, .admin-grid-3 { grid-template-columns: 1fr 1fr; }
+  .pos-split, .menu-layout, .login-wrap { grid-template-columns: 1fr; }
+}
+

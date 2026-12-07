@@ -16,7 +16,10 @@
             <span class="badge badge-orange">Vista Principal 4 · Panel de Reparto (Móvil / Tablet)</span>
             <h1 style="font-size:1.5rem;font-weight:900;margin-top:0.2rem;">Mi Ruta Optimizada</h1>
         </div>
-        <button type="button" class="btn btn-primary btn-lg">▶ SALIR A REPARTO</button>
+        <div style="display:flex;gap:0.55rem;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-lg" data-open-modal="modal-pick-orders">+ Seleccionar pedidos (máx. 6)</button>
+            <button type="button" id="driver-start-btn" class="btn btn-primary btn-lg">▶ SALIR A REPARTO</button>
+        </div>
     </div>
 
     <div class="driver-kpis">
@@ -89,10 +92,32 @@
                     <div style="font-size:0.86rem;color:#5c6678;margin-bottom:0.65rem;">
                         {{ $stop->order->customer->full_name }} · <strong>{{ number_format($stop->order->total_amount, 2, ',', '.') }} €</strong>
                     </div>
-                    <button type="button" class="btn btn-success btn-lg" style="width:100%;">✓ ENTREGADO</button>
+                    <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:0.45rem;">
+                        <button type="button" class="btn btn-outline" data-toast="Abriendo navegación GPS hacia {{ $stop->order->delivery_address }}">🗺 Navegar</button>
+                        <button type="button" class="btn btn-success" data-driver-deliver="Pedido #{{ $stop->order_id }}">✓ ENTREGADO</button>
+                    </div>
                 </div>
             @endforeach
         </aside>
     </div>
 </main>
+
+{{-- MODAL: SELECCIONAR PEDIDOS LISTOS (HASTA 6) --}}
+<div id="modal-pick-orders" class="gh-modal-backdrop">
+    <div class="gh-modal">
+        <div class="gh-modal-header">
+            <h3 style="font-size:1.15rem;font-weight:900;">Pedidos Listos para Reparto (máx. 6)</h3>
+            <button type="button" class="btn btn-outline" style="padding:0.25rem 0.6rem;" data-close-modal>✕</button>
+        </div>
+        <form data-demo-form="Ruta recalculada con OpenRouteService (vista previa)">
+            @foreach($stops as $stop)
+                <label style="display:flex;justify-content:space-between;align-items:center;padding:0.65rem;border:1.5px solid #dce2ec;border-radius:10px;margin-bottom:0.5rem;cursor:pointer;">
+                    <span><input type="checkbox" checked style="margin-right:0.5rem;"> <strong>#{{ $stop->order_id }}</strong> · {{ $stop->order->delivery_address }}</span>
+                    <span class="badge badge-green">Listo</span>
+                </label>
+            @endforeach
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;margin-top:0.5rem;">Optimizar Ruta</button>
+        </form>
+    </div>
+</div>
 @endsection

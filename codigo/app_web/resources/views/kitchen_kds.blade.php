@@ -9,10 +9,12 @@
             <span class="badge badge-orange">Vista Principal 3 · Pantalla de Cocina KDS (Tablet)</span>
             <h1 style="font-size:1.65rem;font-weight:900;margin-top:0.25rem;">Comandas de Cocina</h1>
         </div>
-        <div style="display:flex;gap:0.6rem;">
+        <div style="display:flex;gap:0.55rem;align-items:center;flex-wrap:wrap;">
             <span class="badge badge-green" style="font-size:0.9rem;padding:0.4rem 0.85rem;">● &lt; 10 min</span>
             <span class="badge badge-amber" style="font-size:0.9rem;padding:0.4rem 0.85rem;">● 10-14 min</span>
             <span class="badge badge-red" style="font-size:0.9rem;padding:0.4rem 0.85rem;">● &gt; 14 min</span>
+            <button type="button" id="kds-sound-btn" class="btn btn-ghost" style="border:1.5px solid #303b4c;">🔊 Alertas: ON</button>
+            <button type="button" class="btn btn-ghost" style="border:1.5px solid #303b4c;" onclick="window.location.reload()">↻ Actualizar</button>
         </div>
     </div>
 

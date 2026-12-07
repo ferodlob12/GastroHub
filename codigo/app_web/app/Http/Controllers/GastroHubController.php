@@ -133,9 +133,22 @@ class GastroHubController extends Controller
         $businessId = $user['business_id'];
 
         $employees = Employee::with('station')->where('business_id', $businessId)->get();
+        $tables = DiningTable::where('business_id', $businessId)->orderBy('table_number')->get();
+        $stations = Station::where('business_id', $businessId)->orderBy('id')->get();
+        $categories = Category::with(['station', 'products'])->where('business_id', $businessId)->orderBy('display_order')->get();
+        $promotions = \App\Models\Promotion::where('business_id', $businessId)->get();
         $ordersCount = CustomerOrder::where('business_id', $businessId)->count();
         $revenueTotal = (float) CustomerOrder::where('business_id', $businessId)->sum('total_amount');
 
-        return view('admin_panel', compact('user', 'employees', 'ordersCount', 'revenueTotal'));
+        return view('admin_panel', compact(
+            'user',
+            'employees',
+            'tables',
+            'stations',
+            'categories',
+            'promotions',
+            'ordersCount',
+            'revenueTotal'
+        ));
     }
 }
