@@ -17,17 +17,14 @@
 ## 2. Los 5 roles y las 4 vistas principales
 La plataforma es **multiempresa (multi-tenant)**: varios restaurantes comparten la misma aplicación pero sus datos están estrictamente aislados mediante `business_id`. Tras iniciar sesión en `/login` eligiendo establecimiento y tipo de cuenta (*Personal del local* o *Cliente*), cada rol accede automáticamente a su vista:
 
-1. **Cliente — Vista 1: Carta Digital y Pedido (`/carta`)**
-   - Acceso por web o escaneando el **código QR de la mesa**.
-   - Modalidades: *A domicilio*, *Para recoger* o *Mesa (QR)*.
-   - **Cálculo automático de kilocalorías** por plato a partir de sus ingredientes en gramos (datos BEDCA).
-   - **Filtro interactivo de los 14 alérgenos oficiales** (Reglamento UE 1169/2011) que oculta al instante los platos incompatibles.
-   - Carrito, cupones de descuento (ej. `BIENVENIDA10`), tarjetas regalo, pago online con **Stripe (modo test)**, seguimiento en 6 estados (*Pendiente → Aceptado → En cocina → Listo → En reparto → Entregado*) y valoración final.
+1. **Cliente — Vista 1: Carta Digital QR Pública (`/carta/{slug?}`) y Pedir Online (`/pedir`)**
+   - **`/carta/{slug?}` (Carta Digital QR pública de solo lectura):** accesible sin iniciar sesión escaneando el código QR del local o de la mesa; muestra precios, ingredientes, **cálculo automático de kilocalorías** (datos BEDCA) y **filtro interactivo de los 14 alérgenos oficiales** (Reglamento UE 1169/2011) que oculta al instante los platos incompatibles.
+   - **`/pedir` (Portal autenticado de pedido online):** permite tramitar pedidos **A domicilio** o **Para recoger**, aplicar cupones de descuento (ej. `BIENVENIDA10`), pagar online con **Stripe (modo test)**, seguir en vivo los estados del pedido y enviar una valoración final tras la entrega.
 
 2. **Camarero — Vista 2: Panel Táctil de Sala (`/sala`)**
-   - Interfaz táctil pensada para hora punta: botones grandes de mesas diferenciados por color (*Libre*, *En cocina*, *Nuevo QR*).
-   - Cola de pedidos activos (sala, QR, web y teléfono) con botones grandes de un toque (`✓ ACEPTAR`, `✕`, `COBRAR MESA`).
-   - Teclado de **Comanda Rápida** con platos, selector de cobro (*Efectivo*, *Tarjeta*, *Regalo*) y envío directo a cocina.
+   - Interfaz táctil pensada para hora punta: botones grandes de mesas diferenciados por color (*Libre* en verde, *Ocupada* en naranja) exclusivamente para comandas de sala (`dine_in`).
+   - Gestión de pedidos activos en sala con botones de un toque (`+ Ronda` para añadir rondas a una mesa ocupada y `COBRAR MESA` para registrar el pago y liberar la mesa).
+   - Teclado táctil de **Añadir Ronda / Comanda** con selector de categoría, platos y envío directo a las estaciones de cocina KDS.
 
 3. **Cocinero — Vista 3: Pantalla de Cocina KDS (`/cocina`)**
    - Interfaz en **modo oscuro de alto contraste** para tablets de cocina, filtrada automáticamente por la estación del cocinero (*Horno de Piedra*, *Plancha y Cocina*, *Barra y Bebidas*).
@@ -66,7 +63,7 @@ Se ha optado deliberadamente por una arquitectura **MVC clásica, sencilla y fá
   - `AuthController.php`: login multirol con aislamiento `business_id`, validación BCrypt, control de cuenta inactiva (`is_active`), creación de sesión y logout.
   - `GastroHubController.php`: carga de datos reales de MySQL para las 4 vistas principales + panel admin y endpoint `POST /cocina/linea/{lineId}` para actualizar estados KDS en vivo.
 - `codigo/app_web/app/Http/Middleware/EnsureRole.php`: control de acceso por rol.
-- `codigo/app_web/routes/web.php`: rutas web (`/login`, `/carta`, `/sala`, `/cocina`, `/reparto`, `/admin`).
+- `codigo/app_web/routes/web.php`: rutas web (`/login`, `/carta/{slug?}`, `/pedir`, `/sala`, `/cocina`, `/reparto`, `/admin`).
 - `codigo/app_web/resources/views/`: layout base (`layouts/app.blade.php`) y plantillas Blade de cada vista.
 - `codigo/app_web/public/`: `css/gastrohub.css`, `js/gastrohub.js` y `img/logo-gastrohub.png`.
 - `codigo/database/`: `01_gastrohub_schema.sql` (esquema físico 19 tablas) y `02_gastrohub_seed.sql` (2 negocios de prueba, 14 alérgenos UE, ingredientes BEDCA, menú y cuentas de los 5 roles + 1 cuenta inactiva).
@@ -83,7 +80,7 @@ Establecimiento de prueba: **Pizzeria & Burger La Plaza** (`slug: la-plaza`)
 | Camarero | `camarero@laplaza.gastrohub.test` | `Camarero2627!` | `/sala` |
 | Cocinero (Horno) | `cocinero@laplaza.gastrohub.test` | `Cocinero2627!` | `/cocina` |
 | Repartidor | `repartidor@laplaza.gastrohub.test` | `Repartidor2627!` | `/reparto` |
-| Cliente | `cliente@laplaza.gastrohub.test` | `Cliente2627!` | `/carta` |
+| Cliente | `cliente@laplaza.gastrohub.test` | `Cliente2627!` | `/pedir` |
 | Cuenta inactiva (test bloqueo) | `baja@laplaza.gastrohub.test` | `Camarero2627!` | Bloqueada |
 
 ---

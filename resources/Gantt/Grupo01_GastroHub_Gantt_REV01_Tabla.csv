@@ -9,7 +9,7 @@ Fase 2: Análisis de información y modelado de base de datos,T2.4 Script SQL f�
 Fase 3: Diseño de arquitectura e interfaces (UI/UX),"T3.1 Patrón MVC clásico (Laravel Blade), carpetas y convención de nombres",2026-12-01,2026-12-03,Fernando y Darío,"VS Code, Git/GitHub"
 Fase 3: Diseño de arquitectura e interfaces (UI/UX),"T3.2 Diseño táctil en Figma de las 4 vistas (Cliente, Sala, KDS, Reparto)",2026-12-02,2026-12-06,Darío García,Figma
 Fase 3: Diseño de arquitectura e interfaces (UI/UX),T3.3 Interfaz de inicio de sesión multirol con selector de establecimiento,2026-12-05,2026-12-07,Darío García,"Figma, CSS3"
-Fase 4: Codificación MVP vertical y entrega de Revisión 1,"T4.1 Modelos Eloquent, AuthController y sesiones Laravel con BCrypt",2026-12-04,2026-12-08,Fernando Rodríguez,"PHP 8.3, Laravel, MySQL 8, phpMyAdmin"
-Fase 4: Codificación MVP vertical y entrega de Revisión 1,"T4.2 Plantillas Laravel Blade, CSS táctil y JS nativo (fetch) para 4 vistas",2026-12-07,2026-12-10,Darío García,"Laravel Blade, HTML5, CSS3, JavaScript nativo"
-Fase 4: Codificación MVP vertical y entrega de Revisión 1,T4.3 Pruebas extremo a extremo del login contra MySQL 8 y capturas,2026-12-10,2026-12-12,Fernando y Darío,"Apache 2.4, MySQL 8, navegador"
-Fase 4: Codificación MVP vertical y entrega de Revisión 1,"T4.4 Memoria v1.0.0, carpeta resources y empaquetado Grupo01_REV01",2026-12-11,2026-12-14,Fernando y Darío,"Word, Git/GitHub"
+Fase 4: Codificación MVP vertical y entrega de Revisión 1,"T4.1 Modelos Eloquent, AuthController y sesiones Laravel con BCrypt",2026-12-04,2026-12-06,Fernando Rodríguez,"PHP 8.3, Laravel, MySQL 8, phpMyAdmin"
+Fase 4: Codificación MVP vertical y entrega de Revisión 1,"T4.2 Plantillas Laravel Blade, CSS táctil y JS nativo (fetch) para 4 vistas",2026-12-05,2026-12-07,Darío García,"Laravel Blade, HTML5, CSS3, JavaScript nativo"
+Fase 4: Codificación MVP vertical y entrega de Revisión 1,T4.3 Pruebas extremo a extremo del login contra MySQL 8 y capturas,2026-12-07,2026-12-08,Fernando y Darío,"Apache 2.4, MySQL 8, navegador"
+Fase 4: Codificación MVP vertical y entrega de Revisión 1,"T4.4 Memoria v1.0.0, carpeta resources y empaquetado Grupo01_REV01",2026-12-08,2026-12-09,Fernando y Darío,"Word, Git/GitHub"

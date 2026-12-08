@@ -10,9 +10,14 @@
 /codigo/app_web/storage/logs/*.log
 /codigo/app_web/database/*.sqlite
 
-# Archivos temporales y sistema
+# Archivos temporales, entornos y máquinas virtuales
+.env
+.env.*
+!.env.example
+*.ova
 .DS_Store
 Thumbs.db
 *.log
 *.tmp
 node_modules/
+vendor/
